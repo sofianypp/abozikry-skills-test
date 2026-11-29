@@ -9,7 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%7C%20Abozikry%20Skills%22%2C%20%22short_name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22background_color%22%3A%20%22%23ffffff%22%2C%20%22theme_color%22%3A%20%22%231a73e8%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252236%2522%2520fill%253D%2522%25231a73e8%2522/%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522128%2522%2520font-size%253D%2522110%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%2523fff%2522%2520font-family%253D%2522sans-serif%2522%253E%25D8%25A3%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
 <meta name="theme-color" content="#1a73e8">
-<meta name="app-version" content="20261129.1306">
+<meta name="app-version" content="20261129.1320">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
 <title>منصة أنت ونحن التعليمية | Abozikry Skills</title>
 <meta name="description" content="منصة أنت ونحن التعليمية (Abozikry Skills): منصة عربية للمعلمين والطلاب وأولياء الأمور، فيها نماذج واختبارات إلكترونية وشروح تفاعلية وحصص مباشرة وتدريب على المهارات اللغوية ومتابعة تقدّم الطلاب.">
@@ -1808,8 +1809,8 @@ const Guard = (function(){
    ===================================================================== */
 const SUPER_ADMIN = {
   username: "المشرف العام",
-  passSalt: "8NhQC1RLMxT8jGCYKbHKhw==",
-  passHash: "+7w/Am5lCbA63ifXu213bjyxgQXoacX4tFp3fXE4mIQ=",
+  passSalt: "DCrOfgDhmnbK/nW/iMpChg==",
+  passHash: "rlTzlC+hZZfmSYyqQdXTZBedK+XaNQg9kY3iB79PW6k=",
   passIter: 120000,
   builtin: true
 };
@@ -2011,7 +2012,7 @@ try{ if(document.readyState === "loading") document.addEventListener("DOMContent
 
 /* ربط الـBackend (اختياري). اترك BACKEND_URL فارغًا فيبقى السلوك الحالي كما هو تمامًا.
    عند ضبطه تُرسَل الصور إلى الخادم ليعيد معالجتها بمكتبة موثوقة، ويُرجع صورة نظيفة. */
-const BACKEND_URL = "";            // مثال: "https://platform-backend.onrender.com"
+const BACKEND_URL = "https://platform-backend-test.onrender.com";            // مثال: "https://platform-backend.onrender.com"
 const APP_CHECK_SITE_KEY = "";     // مفتاح reCAPTCHA v3 من Firebase ▸ App Check (اختياري؛ انظر SECURITY-RUNBOOK.md)
 const Backend = {
   on(){ return !!BACKEND_URL; },
@@ -2032,9 +2033,9 @@ const Backend = {
 /* أعلام المراحل (كلها مغلقة افتراضيًا؛ لا يتغير شيء حتى تفعّلها بعد التجربة على بيئة تجريبية):
    SERVER_EXAM: تصحيح الاختبار على الخادم (يتطلب BACKEND_URL)   |   STAFF_API: المعلم/المنسق يقرأ بياناته من الخادم المقيَّد بإسناده
    AI_DIRECT: زر «توليد مباشر» في نافذة الإنشاء بـ Ai عبر الخادم (المفتاح لا يصل المتصفح أبدًا) */
-const SERVER_EXAM = false, STAFF_API = false, AI_DIRECT = false;
+const SERVER_EXAM = false, STAFF_API = true, AI_DIRECT = true;
 /* SPLIT_ORG_READ: الطالب/ولي الأمر يقرآن أبناءً محددة من فرع المؤسسة (لا المراسلات ولا قوائم المعلمين). لا تُفعَّل إلا قبل نشر القواعد_المرحلة3 */
-const SPLIT_ORG_READ = false;
+const SPLIT_ORG_READ = true;
 /* تحويل إجابات الطالب (Set/Map) إلى JSON بسيط للخادم */
 function examWire(model, answers){ return model.data.map((q, i)=>{ const a = answers[i]; return a instanceof Set ? Array.from(a) : (a instanceof Map ? Array.from(a.entries()) : (a === undefined ? null : a)); }); }
 try{
@@ -2234,14 +2235,14 @@ const DEFAULT_ABOUT_TEXT = "نحن الأستاذ/ أحمد أبوذكري، ص�
    اترك القيم كما هي (فارغة) إذا كنت ستشغّل الملف داخل Claude.ai فقط. */
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAGrIhpeD5K7berK-6i8AhtVJ-knQqZBSk",
-  authDomain: "arabic-skills.firebaseapp.com",
-  databaseURL: "https://arabic-skills-default-rtdb.firebaseio.com",
-  projectId: "arabic-skills",
-  storageBucket: "arabic-skills.firebasestorage.app",
-  messagingSenderId: "1036219845598",
-  appId: "1:1036219845598:web:ccd806a01ea9fb5f966b4f",
-  measurementId: "G-5C7YSN8LX9"
+  apiKey: "AIzaSyDil7oyYolK8tovFiIaAu5Xp8QAXq89lZE",
+  authDomain: "abozikry-skills-test.firebaseapp.com",
+  databaseURL: "https://abozikry-skills-test-default-rtdb.firebaseio.com",
+  projectId: "abozikry-skills-test",
+  storageBucket: "abozikry-skills-test.firebasestorage.app",
+  messagingSenderId: "106323045500",
+  appId: "1:106323045500:web:eb9701e21fa2e549d92df9",
+  measurementId: "G-NZ9L8D7Z9T"
 };
 /* ================================================================ */
 
@@ -19155,5 +19156,6 @@ LV.renderTeacher = async function(view, role){
 })();
 
 </script>
+<script>(function(){try{document.title="[تجريبي] "+document.title;var d=document.createElement("div");d.textContent="بيئة تجريبية — لا تُدخل بيانات حقيقية";d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#c62828;color:#fff;text-align:center;font:700 12px Tahoma,Arial;padding:2px;pointer-events:none;opacity:.92";document.body.appendChild(d);}catch(e){}})();</script>
 </body>
 </html>
