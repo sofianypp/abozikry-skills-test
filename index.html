@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%7C%20Abozikry%20Skills%22%2C%20%22short_name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22background_color%22%3A%20%22%23ffffff%22%2C%20%22theme_color%22%3A%20%22%231a73e8%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252236%2522%2520fill%253D%2522%25231a73e8%2522/%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522128%2522%2520font-size%253D%2522110%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%2523fff%2522%2520font-family%253D%2522sans-serif%2522%253E%25D8%25A3%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
 <meta name="theme-color" content="#1a73e8">
-<meta name="app-version" content="20261129.0108">
+<meta name="app-version" content="20261129.0303">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
 <title>منصة أنت ونحن التعليمية | Abozikry Skills</title>
@@ -2007,7 +2007,7 @@ try{ if(document.readyState === "loading") document.addEventListener("DOMContent
 
 /* ربط الـBackend (اختياري). اترك BACKEND_URL فارغًا فيبقى السلوك الحالي كما هو تمامًا.
    عند ضبطه تُرسَل الصور إلى الخادم ليعيد معالجتها بمكتبة موثوقة، ويُرجع صورة نظيفة. */
-const BACKEND_URL = "";            // مثال: "https://platform-backend.onrender.com"
+const BACKEND_URL = "https://platform-backend-test.onrender.com";            // مثال: "https://platform-backend.onrender.com"
 const APP_CHECK_SITE_KEY = "";     // مفتاح reCAPTCHA v3 من Firebase ▸ App Check (اختياري؛ انظر SECURITY-RUNBOOK.md)
 const Backend = {
   on(){ return !!BACKEND_URL; },
