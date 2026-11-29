@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%20%7C%20Abozikry%20Skills%22%2C%20%22short_name%22%3A%20%22%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D9%86%D8%AA%20%D9%88%D9%86%D8%AD%D9%86%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22background_color%22%3A%20%22%23ffffff%22%2C%20%22theme_color%22%3A%20%22%231a73e8%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252236%2522%2520fill%253D%2522%25231a73e8%2522/%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522128%2522%2520font-size%253D%2522110%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%2523fff%2522%2520font-family%253D%2522sans-serif%2522%253E%25D8%25A3%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
 <meta name="theme-color" content="#1a73e8">
-<meta name="app-version" content="20261129.1320">
+<meta name="app-version" content="20261129.1507">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
 <title>منصة أنت ونحن التعليمية | Abozikry Skills</title>
@@ -10088,6 +10088,15 @@ function addBlock(tool){
   }
 }
 
+/* مطلوبات النحو الجاهزة وقواعد السكريبت المشتركة: على المستوى العام لأن 017.js (الإنشاء بـ Ai) تستعملها */
+const GZ_PRESET_REQS = ["أسلوب نداء","همزة قطع","همزة وصل","فاعل مرفوع بعلامة فرعية","ظرف زمان","خبر مرفوع بعلامة فرعية","أسلوب تفضيل","خبر مرفوع بعلامة أصلية","اسم تفضيل","فاعل مرفوع بعلامة أصلية","أسلوب أمر","ظرف مكان","فعل أمر","فعل من الأفعال الخمسة","همزة متطرفة","ألف مقصورة","فعل ماضٍ","اسم موصول","أسلوب توكيد","أسلوب رجاء","جمع مذكر سالم","ضمير متكلم","جمع مؤنث سالم","مفعول مطلق","جمع تكسير","اسم إشارة","همزة متوسطة","اسم مجرور","اسم استفهام","أسلوب استفهام","أسلوب تعجب","مبتدأ مرفوع بعلامة أصلية","مثنى","منادى","مفعول به","اسم من الأسماء الخمسة","ضمير غائب","ضمير مخاطب","فعل مضارع","حرف نداء","أسلوب مدح","مبتدأ مرفوع بعلامة فرعية","أسلوب ذم","المُفَضَّل","المُفَضَّل عليه"];
+const AI_COMMON_RULES = [
+  "جميع النصوص منضبطة بالحركات ضبطًا تامًّا صحيحًا، سواء في الأسئلة أو الخيارات أو البطاقات أو التصنيفات أو غيرها.",
+  "جميع الأسئلة تحتوي على إجابات صحيحة منضبطة بالحركات ضبطًا تامًّا صحيحًا.",
+  "جميع الأسئلة تحتوي على تلميحات بسيطة موجِّهة مساعدة، وجميعها منضبطة بالحركات ضبطًا تامًّا صحيحًا.",
+  "عناية تامة بعلامات الترقيم، ومراعاة البنية الصرفية والتركيبية الصحيحة والسياق السليم؛ فلا تصنع قطعة أفكارها أو جملها منفصلة أو غير مترابطة أو غير منسجمة.",
+  "الاهتمام بالقيم الإسلامية والأخلاق الطيبة في جميع الأسئلة والقطع والنصوص."
+];
 function buildGrammarBlock(savedReqRows){
   const el = makeBlockShell("نموذج نحوي");
   const body = el.querySelector(".qblock-body");
@@ -10449,15 +10458,8 @@ function buildGrammarBlock(savedReqRows){
     return ov;
   };
 /* المطلوبات الجاهزة من القطعة النحوية (بند 7) — تُستعمل في «🧩 صناعة سكريبت» وفي «الإنشاء بـ Ai» */
-const GZ_PRESET_REQS = ["أسلوب نداء","همزة قطع","همزة وصل","فاعل مرفوع بعلامة فرعية","ظرف زمان","خبر مرفوع بعلامة فرعية","أسلوب تفضيل","خبر مرفوع بعلامة أصلية","اسم تفضيل","فاعل مرفوع بعلامة أصلية","أسلوب أمر","ظرف مكان","فعل أمر","فعل من الأفعال الخمسة","همزة متطرفة","ألف مقصورة","فعل ماضٍ","اسم موصول","أسلوب توكيد","أسلوب رجاء","جمع مذكر سالم","ضمير متكلم","جمع مؤنث سالم","مفعول مطلق","جمع تكسير","اسم إشارة","همزة متوسطة","اسم مجرور","اسم استفهام","أسلوب استفهام","أسلوب تعجب","مبتدأ مرفوع بعلامة أصلية","مثنى","منادى","مفعول به","اسم من الأسماء الخمسة","ضمير غائب","ضمير مخاطب","فعل مضارع","حرف نداء","أسلوب مدح","مبتدأ مرفوع بعلامة فرعية","أسلوب ذم","المُفَضَّل","المُفَضَّل عليه"];
+/* (نُقل إلى المستوى العام لتراه صفحة «الإنشاء بـ Ai») */
 /* شروط مشتركة تُضاف إلى جميع سكربتات الذكاء الاصطناعي */
-const AI_COMMON_RULES = [
-  "جميع النصوص منضبطة بالحركات ضبطًا تامًّا صحيحًا، سواء في الأسئلة أو الخيارات أو البطاقات أو التصنيفات أو غيرها.",
-  "جميع الأسئلة تحتوي على إجابات صحيحة منضبطة بالحركات ضبطًا تامًّا صحيحًا.",
-  "جميع الأسئلة تحتوي على تلميحات بسيطة موجِّهة مساعدة، وجميعها منضبطة بالحركات ضبطًا تامًّا صحيحًا.",
-  "عناية تامة بعلامات الترقيم، ومراعاة البنية الصرفية والتركيبية الصحيحة والسياق السليم؛ فلا تصنع قطعة أفكارها أو جملها منفصلة أو غير مترابطة أو غير منسجمة.",
-  "الاهتمام بالقيم الإسلامية والأخلاق الطيبة في جميع الأسئلة والقطع والنصوص."
-];
   function gzBuildScript(opts, reqs){
     const L = [];
     L.push("أنت خبير في اللغة العربية والنحو والإعراب، وتعدّ مواد تعليمية للطلاب.");
@@ -13959,10 +13961,10 @@ function aiBuildScript(S){
   on.forEach((t,ti)=>{
     const c = S.types[t.k];
     L.push((ti+1) + ") [" + t.label + "]");
-    L.push("   - عدد الأسئلة من هذا النمط: " + c.count + ".");
+    if(!(t.k === "grammar")) L.push("   - عدد الأسئلة من هذا النمط: " + c.count + ".");
     L.push("   - موضوع السؤال: " + (c.topic || "(غير محدد — استنبطه كما في الخطوة الخامسة)") + ".");
-    const titles = (c.titles || []).slice(0, c.count).map((x,i)=>x ? ("عنوان " + t.label + " " + (AI_ORD[i] || (i+1)) + ": " + x) : "").filter(Boolean);
-    if(c.count > 1 && titles.length) titles.forEach(x=>L.push("   - " + x + "."));
+    const titles = (c.titles || []).slice(0, (t.k === "grammar" && c.passageFile) ? 1 : c.count).map((x,i)=>x ? ("عنوان " + t.label + " " + (AI_ORD[i] || (i+1)) + ": " + x) : "").filter(Boolean);
+    if((c.count > 1 || t.k === "grammar") && titles.length) titles.forEach(x=>L.push("   - " + x + "."));
     if(t.k === "spellaudio"){
       const ph = AI_SPELL_PHEN.filter((p,i)=>c.phen && c.phen[i]);
       if(c.otherPhenOn && c.otherPhen) c.otherPhen.split(/[،,\n]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>ph.push(s));
@@ -14115,9 +14117,9 @@ function renderAICreateWindow(view, role){
       <label style="display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer;"><input type="checkbox" data-p="types.${t.k}.on" data-redraw="1" ${c.on?"checked":""}> ➕ إضافة ${t.label}</label>`;
     if(c.on){
       h += `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">
-        <span>${t.k==="grammar" ? "عدد القطع" : (t.k==="reading" ? "عدد القطع" : "عدد الأسئلة من هذا النمط")}: ${stepper("types."+t.k+".count", c.count)}</span>
+        ${t.k==="grammar" ? "" : `<span>${t.k==="reading" ? "عدد القطع" : "عدد الأسئلة من هذا النمط"}: ${stepper("types."+t.k+".count", c.count)}</span>`}
         <label style="display:flex;align-items:center;gap:6px;flex:1;min-width:220px;">موضوع السؤال <input type="text" data-p="types.${t.k}.topic" value="${regEsc(c.topic)}" style="flex:1;"></label></div>`;
-      if(c.count > 1){
+      if(c.count > 1 && t.k !== "grammar"){
         h += `<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:13px;">عناوين الأسئلة المتكررة (اختياري)</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:6px;">` +
           Array.from({length:c.count}, (_,i)=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px;">عنوان ${t.label} ${AI_ORD[i]||(i+1)} <input type="text" data-p="types.${t.k}.titles.${i}" value="${regEsc(c.titles[i]||"")}" style="flex:1;"></label>`).join("") + `</div></details>`;
       }
@@ -14127,13 +14129,18 @@ function renderAICreateWindow(view, role){
           `</div><label style="display:flex;gap:6px;align-items:center;margin-top:6px;"><input type="checkbox" data-p="types.spellaudio.otherPhenOn" data-redraw="1" ${c.otherPhenOn?"checked":""}> أخرى</label>${c.otherPhenOn ? `<input type="text" data-p="types.spellaudio.otherPhen" value="${regEsc(c.otherPhen)}" placeholder="اكتب ظواهر أخرى (افصل بينها بفاصلة «،»)" style="width:100%;margin-top:4px;">` : ""}</div>`;
       }
       if(t.k === "grammar"){
-        h += `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-          <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" data-p="types.grammar.passageFile" data-redraw="1" ${c.passageFile?"checked":""}> قطع النحو مرفقة في ملف</label>
-          <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" data-p="types.grammar.reqFile" data-redraw="1" ${c.reqFile?"checked":""}> المطلوبات مرفقة في ملف</label>
-          ${c.reqFile ? "" : `<span>عدد المطلوبات في كل قطعة: ${stepper("types.grammar.reqPer", c.reqPer)}</span>`}</div>`;
+        const box = "display:flex;gap:6px;align-items:center;";
+        h += `<div style="margin-top:8px;display:grid;gap:8px;">
+          <label style="${box}"><input type="checkbox" data-p="types.grammar.passageFile" data-redraw="1" ${c.passageFile?"checked":""}> 1) قطع النحو مرفقة في ملف</label>
+          <label style="${box}"><input type="checkbox" data-p="types.grammar.reqFile" data-redraw="1" ${c.reqFile?"checked":""}> 2) المطلوبات مرفقة في ملف</label>
+          ${c.passageFile ? "" : `<div>3) عدد قطع النحو (إن كنت تريدني توليدها): ${stepper("types.grammar.count", c.count)}</div>`}
+          ${c.reqFile ? "" : `<div>4) عدد المطلوبات في كل قطعة (إن كنت تريدني توليدها): ${stepper("types.grammar.reqPer", c.reqPer)}</div>`}`;
+        const nT = c.passageFile ? 1 : c.count;
+        h += `<div><b>5) عنوان القطعة المطلوبة</b><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:4px;">` +
+          Array.from({length:nT}, (_,k)=>`<label style="${box}font-size:13px;">${nT>1 ? "عنوان القطعة " + (AI_ORD[k]||(k+1)) : "عنوان القطعة"} <input type="text" data-p="types.grammar.titles.${k}" value="${regEsc(c.titles[k]||"")}" placeholder="اكتبه بنفسك (اختياري)" style="flex:1;"></label>`).join("") + `</div></div></div>`;
         if(!c.reqFile){
-          h += `<div style="margin-top:8px;"><b>المطلوبات من القطعة</b><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 10px;margin-top:4px;">` +
-            GZ_PRESET_REQS.map((p,i)=>`<label style="display:flex;gap:6px;align-items:center;font-size:13px;"><input type="checkbox" data-p="types.grammar.reqs.${i}" ${c.reqs[i]?"checked":""}> <span>${regEsc(p)}</span></label>`).join("") +
+          h += `<div style="margin-top:8px;"><b>6) المطلوبات من القطعة</b><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 10px;margin-top:4px;">` +
+            GZ_PRESET_REQS.map((p,k)=>`<label style="display:flex;gap:6px;align-items:center;font-size:13px;"><input type="checkbox" data-p="types.grammar.reqs.${k}" ${c.reqs[k]?"checked":""}> <span>${regEsc(p)}</span></label>`).join("") +
             `</div><label style="display:flex;gap:6px;align-items:center;margin-top:6px;"><input type="checkbox" data-p="types.grammar.otherReqOn" data-redraw="1" ${c.otherReqOn?"checked":""}> أخرى</label>${c.otherReqOn ? `<input type="text" data-p="types.grammar.otherReq" value="${regEsc(c.otherReq)}" placeholder="اكتب مطلوبات أخرى (افصل بينها بفاصلة «،»)" style="width:100%;margin-top:4px;">` : ""}</div>`;
         }
       }
